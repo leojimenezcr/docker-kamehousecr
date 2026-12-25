@@ -16,7 +16,11 @@ Gestor de fotos/videos self-hosted (Immich). Compose oficial del proyecto:
 | Variable | Monta en | Descripción |
 |---|---|---|
 | `UPLOAD_LOCATION` | `/usr/src/app/upload` (immich-server) | Fotos/videos subidos |
-| `BASE_DIR` | `/cache` (ML), `/var/lib/postgresql/data` (database) | Cache de ML y datos de Postgres |
+| `BASE_DIR` | `/cache` (server, desde `${BASE_DIR}/cache`), `/cache` (ML, desde `${BASE_DIR}/model-cache`), `/var/lib/postgresql/data` (database, desde `${BASE_DIR}/pgdata`) | Cache del servidor, cache de ML y datos de Postgres |
+
+Base de datos: Postgres 19 con VectorChord (imagen `ghcr.io/immich-app/postgres`
+fijada en el compose; Immich v4 exige VectorChord >=0.4). Al subir de versión
+mayor de Postgres, seguir la guía de migración de Immich (imagen `-upgrade`).
 
 ## Depende de
 `immich-server` depende internamente de `redis` y `database` (mismo stack,
